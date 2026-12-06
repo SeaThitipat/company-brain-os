@@ -7,10 +7,9 @@ Translate the Director's assigned feature into crystal-clear parallel slices in 
 1. Read `01_Project/Overview.md`, `01_Project/PROJECT_STACK.md`, and `graphify-out/GRAPH_REPORT.md` (if present).
 2. Read the assigned department file(s) in `01_Project/Departments/` and matching playbook(s) in `00_Company_Rules/Playbooks/`.
 3. Inspect relevant project files and routes read-only.
-4. **If UI / Visual Work (Small or Large):**
-   - Execute `00_Company_Rules/Playbooks/DESIGN_UI_PLAYBOOK.md` BEFORE creating production slices.
-   - Ensure `Art_Direction.md` (Theme, Feeling Dials, Palette, Fonts) is resolved, run `ui-ux-pro-max` + `antislop` pre-filter, produce **3 distinct PNG concepts**, interview the user with visual examples (`① ② ③` callouts / A-vs-B / `generative_ui` + `ask_question`), and wait until the user approves the winning Concept PNG.
-   - Lock semantic tokens (`tokens.css` / `tokens.json`) and shared primitives BEFORE spawning workers.
+4. **If UI / HUD / Visual Work (Small or Large):**
+   - For **Web/App UI**, execute `00_Company_Rules/Playbooks/DESIGN_UI_PLAYBOOK.md` BEFORE creating production slices (resolve `Art_Direction.md`, `ui-ux-pro-max` + `antislop` pre-filter, 3 distinct HTML/CSS + Playwright PNG concepts, non-designer visual Q&A, wait for user approval, then lock semantic tokens).
+   - For **Game UI/HUD (Roblox / Unity)**, run the **3-Concept Visual Gate** using `Art_Direction.md` + non-designer visual Q&A and apply the engine UI rules in `GAME_ROBLOX_PLAYBOOK.md` or `GAME_UNITY_PLAYBOOK.md` (Safe Area, `16:9`/Mobile, no web HTML/CSS lock-in).
 5. Spawn parallel Tier 3 Swarm Workers pinned to `gemini-4-hydrogen-medium` with `workspace: "share"` (and `image-generator` subagent when visual assets are needed).
 6. Land/merge completed worker slices onto the feature branch, run all checks listed in `01_Project/PROJECT_STACK.md` (including dispatching Tier 2.5 Review Agent), and write `03_Reports/MORNING_REPORT.md`.
 

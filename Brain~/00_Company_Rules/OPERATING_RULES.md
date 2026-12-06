@@ -16,3 +16,6 @@ Read these rules before you start any task.
 9. **Verify Before Done:** Before finishing any task, run the exact verification commands listed in `01_Project/PROJECT_STACK.md` (typecheck, lint, unit tests, build, and domain QA such as visual/axe review, game build, or firmware compile).
 10. **Honest Reporting & Diagrams:** In `03_Reports/MORNING_REPORT.md`, list exact pass/fail results, any extra files touched (and why), and the first thing for the human to test. Store Archify HTML and Mermaid diagrams in `05_Diagrams/`.
 11. **Cite Verified Primary Sources:** Follow `00_Company_Rules/Playbooks/RESEARCH_PLAYBOOK.md` for all research reports.
+12. **Execution Modes (`Active` vs `Auto`):**
+    1. **Active Mode (Co-Dev with Human):** Interactive work alongside the user; pause at Visual Design Gates and review checkpoints for human selection.
+    2. **Auto Mode (Autonomous Run):** Long-running execution from pre-approved specs (`Tier 1 -> Tier 2 -> Tier 3 -> Tier 2.5 -> MORNING_REPORT.md`) without mid-run stalls.

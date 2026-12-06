@@ -16,7 +16,7 @@ Keep the project moving one small, shippable slice at a time without drowning in
 ## Workflow
 1. Read `01_Project/Overview.md` and `01_Project/PROJECT_STACK.md`.
 2. Pick **one small, well-scoped feature or spike** for the next run.
-3. Assign the owning department(s) from `01_Project/Departments/` (e.g. `Art_Direction` + `Design_UI`, `Research`, `Hardware_MCU`, or app-specific department).
-4. If the slice touches any visual/UI surface, explicitly mark **`Design Gate: REQUIRED`** (see `00_Company_Rules/Playbooks/DESIGN_UI_PLAYBOOK.md`).
+3. Assign the owning department(s) from `01_Project/Departments/` (e.g. `Art_Direction` + `Design_UI`, `Game_Roblox`, `Game_Unity`, `Research`, `Hardware_MCU`, or app-specific department).
+4. If the slice touches any visual/UI/HUD surface (Web, Roblox `GuiObject`, or Unity `uGUI`/`UI Toolkit`), explicitly mark **`Design Gate: REQUIRED`** (see `00_Company_Rules/Playbooks/DESIGN_UI_PLAYBOOK.md` or the Game UI/HUD section of `GAME_ROBLOX_PLAYBOOK.md` / `GAME_UNITY_PLAYBOOK.md`).
 5. Use **Archify** (`archify` skill) when you need interactive HTML+SVG system diagrams in `05_Diagrams/`.
 6. Hand off to **Tier 2 (Department Lead)** to run the Design Gate (if UI) and write `02_Tasks/CURRENT_TASK.md`.

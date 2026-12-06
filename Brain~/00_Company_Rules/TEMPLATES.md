@@ -8,7 +8,7 @@
 
 ```markdown
 # Task: <Short Feature Title>
-- **Department:** <Design_UI | Art_Direction | Research | Hardware_MCU | App-Specific>
+- **Department:** <Design_UI | Art_Direction | Game_Roblox | Game_Unity | Research | Hardware_MCU | App-Specific>
 - **Design Gate Status:** <APPROVED (<concept-path.png>) | N/A (Non-UI Task)>
 - **Branch:** <e.g. feat/frontend-ui>
 - **Coordinator:** Tier 2 Lead (Gemini 4 Hydrogen High)

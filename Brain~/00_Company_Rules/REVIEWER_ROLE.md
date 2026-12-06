@@ -16,10 +16,19 @@ Act as an independent, read-only quality gate (`Review Agent`) that inspects the
    - **Criterion 1 (Layout & Theme/Feeling Fidelity):** Matches the user-approved Concept PNG, `Art_Direction.md` Theme/Feeling Dials, and responsive layout with `0` console/page errors, `0` horizontal overflow, `0` undersized (`< 40px`, `>= 44px` preferred) controls, and `0` Axe accessibility violations.
    - **Criterion 2 (Zero AI Slop Gate):** Passes `antislop`, `antislop-ui`, `antislop-human`, `antislop-layoutmobile` (`R-01..R-40`, WCAG AA contrast, real Empty/Loading/Error states, zero dead controls, zero fake data).
 
-### Gate B: Game Project (`Game` / Unity / Godot / Unreal)
-1. Read `01_Project/Overview.md`, `01_Project/Departments/Art_Direction.md` (if visual), and `CURRENT_TASK.md` acceptance criteria.
-2. Verify clean compile/build/scene load, input/state behavior, asset/script wiring, and frame/performance sanity.
-3. For Game UI / HUD / Menus, also grade visual fidelity against approved Concept PNGs and `Art_Direction.md`.
+### Gate B: Game Project (`Game_Roblox` or `Game_Unity`)
+
+#### B1. Roblox (`GAME_ROBLOX_PLAYBOOK.md`)
+1. Verify all `.luau` code lives in Rojo files (`src/` + `default.project.json`) with `--!strict` at top of files.
+2. Verify Server-Authoritative security on all `RemoteEvent`/`RemoteFunction` handlers (type, bounds, distance, cooldown checks) and safe DataStore (`UpdateAsync` + `pcall` retries).
+3. Verify `Roblox_Studio` MCP playtest (`start_stop_play`), `0` runtime errors in `get_console_output`, and inspect `screen_capture` PNGs.
+4. For **Roblox UI/HUD**: grade fidelity against `Art_Direction.md` + User-approved 3-Concept PNG, Safe Area / `16:9` + Mobile scaling, readability, and zero AI slop.
+
+#### B2. Unity (`GAME_UNITY_PLAYBOOK.md`)
+1. Read `01_Project/Departments/Game_Unity.md` and check compliance with the selected **`Indie`** (Pure C# Core + ScriptableObjects + `.asmdef` + EditMode/PlayMode tests) or **`Jam`** (clean MonoBehaviour-first) mode.
+2. Verify Zero-GC hot paths (`Update`/`FixedUpdate`), pooled spawns, and proper `OnEnable`/`OnDisable` event cleanup.
+3. Verify `unity-open-mcp` gates: `unity_open_mcp_compile_check` (`0` errors), EditMode/PlayMode tests (`unity_senses_run_tests`), and PlayMode regression/playtest (`unity_open_mcp_regression_check`).
+4. For **Unity UI/HUD**: grade fidelity against `Art_Direction.md` + User-approved 3-Concept PNG, `CanvasScaler`/Safe Area (`16:9` & Mobile), readable TMP/USS typography, and zero AI slop.
 
 ### Gate C: Hardware / MCU / Embedded (`Hardware_MCU`)
 1. Read `01_Project/Departments/Hardware_MCU.md` (pinout, voltage levels, bus protocols, safety limits) and `CURRENT_TASK.md`.

@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('web', 'game', 'mcu', 'research', 'all')]
+  [ValidateSet('web', 'game-roblox', 'game-unity', 'mcu', 'research', 'all')]
   [string]$Type = 'all',
   [string]$Target = '.'
 )
@@ -18,28 +18,37 @@ Copy-Item -Path $sourceBrain -Destination $destBrain -Recurse -Force
 $deptDir = Join-Path $destBrain '01_Project\Departments'
 $playbookDir = Join-Path $destBrain '00_Company_Rules\Playbooks'
 
+function Remove-PlaybookAndDept([string]$playbook, [string]$dept) {
+  if ($playbook) { Remove-Item (Join-Path $playbookDir $playbook) -ErrorAction SilentlyContinue }
+  if ($dept) { Remove-Item (Join-Path $deptDir $dept) -ErrorAction SilentlyContinue }
+}
+
 switch ($Type) {
   'web' {
-    Remove-Item (Join-Path $deptDir 'Hardware_MCU.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'HARDWARE_MCU_PLAYBOOK.md') -ErrorAction SilentlyContinue
+    Remove-PlaybookAndDept 'HARDWARE_MCU_PLAYBOOK.md' 'Hardware_MCU.md'
+    Remove-PlaybookAndDept 'GAME_ROBLOX_PLAYBOOK.md' 'Game_Roblox.md'
+    Remove-PlaybookAndDept 'GAME_UNITY_PLAYBOOK.md' 'Game_Unity.md'
   }
-  'game' {
-    Remove-Item (Join-Path $deptDir 'Hardware_MCU.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'HARDWARE_MCU_PLAYBOOK.md') -ErrorAction SilentlyContinue
+  'game-roblox' {
+    Remove-PlaybookAndDept 'HARDWARE_MCU_PLAYBOOK.md' 'Hardware_MCU.md'
+    Remove-PlaybookAndDept 'GAME_UNITY_PLAYBOOK.md' 'Game_Unity.md'
+  }
+  'game-unity' {
+    Remove-PlaybookAndDept 'HARDWARE_MCU_PLAYBOOK.md' 'Hardware_MCU.md'
+    Remove-PlaybookAndDept 'GAME_ROBLOX_PLAYBOOK.md' 'Game_Roblox.md'
   }
   'mcu' {
-    Remove-Item (Join-Path $deptDir 'Art_Direction.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $deptDir 'Design_UI.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'ART_DIRECTION_PLAYBOOK.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'DESIGN_UI_PLAYBOOK.md') -ErrorAction SilentlyContinue
+    Remove-PlaybookAndDept 'ART_DIRECTION_PLAYBOOK.md' 'Art_Direction.md'
+    Remove-PlaybookAndDept 'DESIGN_UI_PLAYBOOK.md' 'Design_UI.md'
+    Remove-PlaybookAndDept 'GAME_ROBLOX_PLAYBOOK.md' 'Game_Roblox.md'
+    Remove-PlaybookAndDept 'GAME_UNITY_PLAYBOOK.md' 'Game_Unity.md'
   }
   'research' {
-    Remove-Item (Join-Path $deptDir 'Art_Direction.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $deptDir 'Design_UI.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $deptDir 'Hardware_MCU.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'ART_DIRECTION_PLAYBOOK.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'DESIGN_UI_PLAYBOOK.md') -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $playbookDir 'HARDWARE_MCU_PLAYBOOK.md') -ErrorAction SilentlyContinue
+    Remove-PlaybookAndDept 'ART_DIRECTION_PLAYBOOK.md' 'Art_Direction.md'
+    Remove-PlaybookAndDept 'DESIGN_UI_PLAYBOOK.md' 'Design_UI.md'
+    Remove-PlaybookAndDept 'HARDWARE_MCU_PLAYBOOK.md' 'Hardware_MCU.md'
+    Remove-PlaybookAndDept 'GAME_ROBLOX_PLAYBOOK.md' 'Game_Roblox.md'
+    Remove-PlaybookAndDept 'GAME_UNITY_PLAYBOOK.md' 'Game_Unity.md'
   }
   'all' { }
 }
