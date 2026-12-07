@@ -4,9 +4,9 @@
 
 ---
 
-## Hard Gate Rule
-**EVERY UI task (small or large) MUST complete Step 3 (3-Concept Visual Gate + User Approval) BEFORE Tier 3 Production Swarm begins.**
-*(Only skip if the human user explicitly waives the 3-concept gate in chat.)*
+## Hard Gate Rule (`Active` vs `Auto`)
+- **`Active` Mode (Interactive Co-Dev):** **EVERY UI task (small or large) MUST complete Step 3 (3-Concept Visual Gate + User Approval) BEFORE Tier 3 Production Swarm begins.** *(Only skip if the human explicitly waives it in chat.)*
+- **`Auto` Mode (`Full Bypass in Auto`):** Create a **Mandatory Pre-Auto Checkpoint** first (`OPERATING_RULES.md` #12), then bypass the interactive Step 3 pause—generate UI directly from `Art_Direction.md` + `ui-ux-pro-max` + `antislop`, and verify every viewport/theme via Step 6 + Tier 2.5 Review Agent.
 
 ---
 

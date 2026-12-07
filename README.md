@@ -33,8 +33,11 @@ rm -rf _tmp_brain
 | *(Future)* `GAME_UNREAL_PLAYBOOK.md` | Reserved for Unreal Engine projects |
 
 ## Execution Modes (`Active` vs `Auto`)
-- **`Active` Mode (Co-Dev with Human):** Interactive step-by-step collaboration; pauses at the 3-Concept Visual Gate and review checkpoints for human feedback.
-- **`Auto` Mode (Autonomous Run):** Long-running/overnight execution (`Tier 1 -> Tier 2 -> Tier 3 -> Tier 2.5 -> MORNING_REPORT.md`) using pre-approved specs.
+- **`Active` Mode (Interactive Co-Dev with Human):** Human + AI co-develop live; **3-Concept Visual Gate** is mandatory for every UI/HUD change, plus fast Human-as-Playtester Game Feel loops.
+- **`Auto` Mode (Full Auto / Overnight / `/goal`):**
+  - **Mandatory Pre-Auto Checkpoint first** (Git commit checkpoint + `unity_open_mcp_checkpoint_create` for Unity OR `save_place` for Roblox).
+  - **Full Bypass UI Gate:** Builds UI directly from `Art_Direction.md` + `antislop` + `ui-ux-pro-max` without waiting mid-run.
+  - **Parallel Code, Serial Engine:** Swarm parallelizes pure code (`Rojo .luau` / `Unity Core/ C#` / `Web`), while Tier 2 Lead runs live Engine Editor calls (`unity-open-mcp` / `Roblox_Studio` MCP) serially before Tier 2.5 Review and `MORNING_REPORT.md`.
 
 ## Next Steps After Init
 1. Fill `Brain~/01_Project/Overview.md` and `Brain~/01_Project/PROJECT_STACK.md`.

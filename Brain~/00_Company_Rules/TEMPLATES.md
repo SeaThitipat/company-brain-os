@@ -9,7 +9,9 @@
 ```markdown
 # Task: <Short Feature Title>
 - **Department:** <Design_UI | Art_Direction | Game_Roblox | Game_Unity | Research | Hardware_MCU | App-Specific>
-- **Design Gate Status:** <APPROVED (<concept-path.png>) | N/A (Non-UI Task)>
+- **Execution Mode:** <Active | Auto>
+- **Pre-Auto Checkpoint:** <git-sha + unity-checkpoint / studio-save_place | N/A (Active Mode)>
+- **Design Gate Status:** <APPROVED (<concept-path.png>) | BYPASSED (Auto Mode) | N/A (Non-UI Task)>
 - **Branch:** <e.g. feat/frontend-ui>
 - **Coordinator:** Tier 2 Lead (Gemini 4 Hydrogen High)
 - **Workers:** Tier 3 Swarm (Gemini 4 Hydrogen Medium, workspace: share)
@@ -45,6 +47,8 @@
 ```markdown
 # Morning Report — <YYYY-MM-DD>
 - **Task:** <Task Title>
+- **Execution Mode:** <Active | Auto>
+- **Pre-Auto Checkpoint (Rollback Ref):** <git-sha / unity-checkpoint / studio-save_place | N/A>
 - **Branch:** <Branch Name>
 - **Status:** <DONE | PARTIAL | BLOCKED>
 

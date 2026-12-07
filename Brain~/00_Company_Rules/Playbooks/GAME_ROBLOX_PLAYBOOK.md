@@ -49,9 +49,22 @@
 ---
 
 ## 5. Roblox Game UI / HUD Gate (`GuiObject`)
-1. **Shared Direction + 3-Concept Visual Gate:** Follow `Art_Direction.md` and run the **3-Concept Visual Gate** (3 PNG concepts + non-designer visual questions) for all UI/HUD changes (Main Menu, HUD, Inventory, Shop).
+1. **`Active` vs `Auto` UI Rule:**
+   - **`Active` Mode:** Follow `Art_Direction.md` and run the **3-Concept Visual Gate** (3 PNG concepts + non-designer visual questions) for all UI/HUD changes (Main Menu, HUD, Inventory, Shop).
+   - **`Auto` Mode (`Full Bypass in Auto`):** Create the Pre-Auto Checkpoint first, then implement UI directly using `Art_Direction.md` + `antislop` clarity/contrast principles and verify via `screen_capture`.
 2. **Roblox-Specific UI Rules (Instead of Web HTML/CSS):**
    - Use responsive `Scale` sizing/positioning + `UIAspectRatioConstraint` / `UISizeConstraint` so layouts hold across `16:9` Desktop, Tablet, and Mobile touchscreens.
    - Respect `ScreenGui.IgnoreGuiInset` / topbar & mobile thumb safe areas; keep HUD unobtrusive during core gameplay.
    - Enforce readable contrast, clear focus/selection feedback (for Gamepad/Mouse/Touch), and zero AI slop (no cluttered glow/cards everywhere).
    - Verify live inside Studio via `start_stop_play` + `screen_capture` across desktop and mobile device emulation.
+
+---
+
+## 6. `Active` vs `Auto` Execution Pace (Roblox)
+1. **`Active` Mode (Co-Dev with Human):**
+   - Use for **3-Concept UI Gate**, **Game Feel / Juice tuning** (movement speed, jump arc, combat feedback), and **3D level composition**.
+   - Loop: edit Rojo script / Studio scene -> `start_stop_play` -> human playtests & tunes live.
+2. **`Auto` Mode (Full Auto / Overnight):**
+   - **Mandatory Pre-Auto Checkpoint FIRST:** Create a Git commit checkpoint on Rojo files AND call `save_place` in `Roblox_Studio` MCP before any Auto edits.
+   - **Parallel Code, Serial Studio:** Tier 3 Swarm (`workspace: "share"`) may edit separate `.luau` files in Rojo; Tier 2 Lead runs **serial** `Roblox_Studio` MCP (`start_stop_play`, `get_console_output`, `screen_capture`, 3D scene edits) one session at a time.
+   - Stop on 3 failed retries / 15 steps and log the checkpoint ref + `First Thing for Human to Playtest` in `MORNING_REPORT.md`.

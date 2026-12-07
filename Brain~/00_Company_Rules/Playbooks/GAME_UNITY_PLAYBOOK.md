@@ -51,8 +51,21 @@
 ---
 
 ## 4. Unity Game UI / HUD Gate (`uGUI` / `UI Toolkit`)
-1. **Shared Direction + 3-Concept Visual Gate:** Follow `Art_Direction.md` and pass the **3-Concept Visual Gate** (3 PNG concepts + non-designer visual questions) before implementing menus, HUDs, inventory screens, or dialogue overlays.
+1. **`Active` vs `Auto` UI Rule:**
+   - **`Active` Mode:** Follow `Art_Direction.md` and pass the **3-Concept Visual Gate** (3 PNG concepts + non-designer visual questions) before implementing menus, HUDs, inventory screens, or dialogue overlays.
+   - **`Auto` Mode (`Full Bypass in Auto`):** Create the Pre-Auto Checkpoint first, then implement UI directly using `Art_Direction.md` + `antislop` clarity/contrast principles and verify in PlayMode.
 2. **Unity-Specific UI Rules (Instead of Web HTML/CSS):**
    - Configure `CanvasScaler` (`Scale With Screen Size`) or responsive `UI Toolkit` USS flex/grid rules plus Safe Area handling across `16:9` Desktop and target mobile ratios.
    - Ensure crisp text legibility (TextMeshPro / USS font scaling), clear keyboard/gamepad/pointer focus states, and zero AI slop clutter.
    - Verify live in PlayMode via `unity-open-mcp` playtest & visual capture.
+
+---
+
+## 5. `Active` vs `Auto` Execution Pace (Unity)
+1. **`Active` Mode (Co-Dev with Human):**
+   - Use for **3-Concept UI Gate**, **Game Feel / Juice tuning** (physics feel, camera damping, combat pacing), and **Scene/Level composition**.
+   - Loop: AI tunes C#/ScriptableObjects via `unity-open-mcp` -> PlayMode test -> human playtests & refines live.
+2. **`Auto` Mode (Full Auto / Overnight):**
+   - **Mandatory Pre-Auto Checkpoint FIRST:** Create a Git commit checkpoint AND call `unity_open_mcp_checkpoint_create` before any Auto edits.
+   - **Parallel Code, Serial Editor:** In `Indie` mode, Tier 3 Swarm (`workspace: "share"`) may edit separate `Core/` Pure C# & EditMode test files; Tier 2 Lead merges and runs **serial** `unity-open-mcp` (`compile_check`, scene/prefab/UI mutations with `paths_hint`, `unity_senses_run_tests`, `regression_check`) on the single Unity Editor instance.
+   - Stop on 3 failed retries / 15 steps and log the checkpoint ref + `First Thing for Human to Playtest` in `MORNING_REPORT.md`.
