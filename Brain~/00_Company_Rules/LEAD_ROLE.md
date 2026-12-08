@@ -15,7 +15,7 @@ Translate the Director's assigned feature into crystal-clear parallel slices in 
      - **Create Pre-Auto Checkpoint FIRST** (Git checkpoint commit + `unity_open_mcp_checkpoint_create` for Unity OR `save_place` for Roblox) and record the checkpoint ID/SHA in `CURRENT_TASK.md` and `MORNING_REPORT.md`.
      - **Full Bypass UI Gate:** Skip waiting for interactive 3-Concept selection; build UI directly from `Art_Direction.md` + `ui-ux-pro-max` + `antislop`, then verify visually via Tier 2.5 Review Agent.
 5. Spawn parallel Tier 3 Swarm Workers pinned to `gemini-4-hydrogen-medium` with `workspace: "share"` for non-overlapping **code/data** files (never let parallel workers touch the same live Unity/Roblox Editor simultaneously).
-6. Land/merge completed worker slices onto the feature branch, execute serial Engine mutations/playtests (`unity-open-mcp` / `Roblox_Studio` MCP) if applicable, run all checks listed in `01_Project/PROJECT_STACK.md` + Tier 2.5 Review Agent, and write `03_Reports/MORNING_REPORT.md`.
+6. Land/merge completed worker slices onto the feature branch, execute serial Engine mutations/playtests (`unity-open-mcp` / `Roblox_Studio` MCP) if applicable, run all checks listed in `01_Project/PROJECT_STACK.md` + Tier 2.5 Review Agent, write `03_Reports/MORNING_REPORT.md`, and hand back to **Tier 1 (`Director`)** to deliver the full harness-chat summary and `04_Logs/` study entry.
 
 ## Coordination Guardrails
 1. **Non-Overlapping Ownership:** Every parallel slice in `CURRENT_TASK.md` must list exact files owned by that worker so merges stay conflict-free.

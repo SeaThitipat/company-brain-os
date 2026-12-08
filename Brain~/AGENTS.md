@@ -7,7 +7,7 @@ Before taking any action, read these files in order:
 4. If your task belongs to a specialized department, read its playbook in `00_Company_Rules/Playbooks/` and its project file in `01_Project/Departments/`.
 
 ## Universal Rules
-- Communicate between seats ONLY through files in `02_Tasks/`, `03_Reports/`, and `05_Diagrams/`.
+- Communicate between seats ONLY through files in `02_Tasks/`, `03_Reports/`, `04_Logs/`, and `05_Diagrams/` (Tier 1 delivers the final human summary directly in the harness chat and logs progress to `04_Logs/`).
 - **Execution Mode (`Active` vs `Auto`):** Resolve the active mode from the user prompt or `01_Project/Overview.md`:
   - **`Active` Mode (Interactive Co-Dev):** Every UI/HUD change MUST clear the **3-Concept Visual Gate** + user approval before Tier 3 Production Swarm begins.
   - **`Auto` Mode (Full Auto):** Create a **Mandatory Pre-Auto Checkpoint** (Git + Engine checkpoint) BEFORE any edits, bypass the interactive 3-Concept pause using `Art_Direction.md` + `antislop`, and enforce **Parallel Code / Serial Engine** concurrency.

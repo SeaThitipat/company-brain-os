@@ -16,7 +16,7 @@ Read these rules before you start any task.
    1. Parallel Tier 3 Swarm Workers (`gemini-4-hydrogen-medium`) MUST each run in their own `workspace: "share"` copy on pure code/config files (`.ts`, `.tsx`, `.css`, `Rojo .luau`, `Unity Core/ Pure C#`) with non-overlapping ownership.
    2. Live Engine Editor tools (`unity-open-mcp` scene/asset mutations & tests; `Roblox_Studio` MCP playtest & 3D scene edits) MUST be held by **Tier 2 Lead in a single serial queue**—never run parallel Swarm writers against the same open Editor instance.
 9. **Verify Before Done:** Before finishing any task, run the exact verification commands listed in `01_Project/PROJECT_STACK.md` and the domain gate in `REVIEWER_ROLE.md`.
-10. **Honest Reporting & Diagrams:** In `03_Reports/MORNING_REPORT.md`, list the `Pre-Auto Checkpoint` ref (if `Auto`), exact pass/fail results, any extra files touched, and the first thing for the human to test/playtest. Store Archify HTML and Mermaid diagrams in `05_Diagrams/`.
+10. **Honest Reporting, Harness Summary & Study Logs:** Tier 2 records the `Pre-Auto Checkpoint` ref (if `Auto`), exact pass/fail results, any extra files touched, and the first thing for the human to test/playtest in `03_Reports/MORNING_REPORT.md`. Tier 1 (`Director`) then summarizes **everything accomplished** directly in the harness chat and archives a dated Progress & Study Log in `04_Logs/<YYYY-MM-DD>.md`. Store Archify HTML and Mermaid diagrams in `05_Diagrams/`.
 11. **Cite Verified Primary Sources:** Follow `00_Company_Rules/Playbooks/RESEARCH_PLAYBOOK.md` for all research reports.
 12. **Execution Modes (`Active` vs `Auto`):**
     1. **Active Mode (Interactive Co-Dev with Human):**

@@ -74,7 +74,24 @@
 
 ---
 
-## 3. Standalone Research Cartridge Template
+## 3. Progress & Study Log (`04_Logs/<YYYY-MM-DD>.md`)
+*(Written or appended by Tier 1 Director after each run so you can study past project decisions and progress later.)*
+
+```markdown
+# Progress & Study Log — <YYYY-MM-DD>
+
+## Run / Milestone: <Task Title> (`<Active | Auto>`)
+1. **Goal & Why:** <Problem solved and context>
+2. **What Was Done:** <Numbered summary of all implemented slices, files/areas, and extra fixes>
+3. **Key Decisions & Trade-offs:** <Why approach X was chosen over Y>
+4. **Verification & Outcome:** <Exact pass/fail checks + Tier 2.5 Review verdict>
+5. **Checkpoint / Branch:** <Branch + Git SHA / Engine checkpoint>
+6. **Notes for Future Study:** <Patterns learned, gotchas, or follow-ups>
+```
+
+---
+
+## 4. Standalone Research Cartridge Template
 *(Copy into `01_Project/` when running a pure research project instead of a build project.)*
 
 - `01_Project/Overview.md` — Research goal, key questions, and scope.
